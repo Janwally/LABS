@@ -1,0 +1,60 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the dataset
+df = pd.read_csv("data01.csv")
+
+
+# QUESTION 1
+# Calculate and print the median of median_house_value
+
+median_house_value = df["median_house_value"].median()
+
+print("QUESTION 1")
+print("Median of median_house_value:", median_house_value)
+
+
+# QUESTION 2
+# Count total_rooms values below 500
+# Replace those values with the median of total_rooms
+
+median_total_rooms = df["total_rooms"].median()
+
+rooms_less_than_500 = (df["total_rooms"] < 500).sum()
+
+print("\nQUESTION 2")
+print("Number of total_rooms values less than 500:", rooms_less_than_500)
+print("Median of total_rooms:", median_total_rooms)
+
+df.loc[df["total_rooms"] < 500, "total_rooms"] = median_total_rooms
+
+print("Values below 500 have been replaced with:", median_total_rooms)
+
+
+# QUESTION 3
+# Print all rows where housing_median_age is below 25
+
+print("\nQUESTION 3")
+
+rows_under_25 = df[df["housing_median_age"] < 25]
+
+print(rows_under_25.to_string())
+
+
+# QUESTION 4
+# Create a scatter plot using two relevant columns
+
+plt.figure(figsize=(8, 5))
+
+plt.scatter(df["median_income"], df["median_house_value"])
+
+plt.title("Median Income vs. Median House Value")
+plt.xlabel("Median Income")
+plt.ylabel("Median House Value")
+
+plt.grid(True)
+plt.tight_layout()
+
+plt.savefig("housing_scatter_plot.png")
+
+plt.show()
